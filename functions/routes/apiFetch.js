@@ -5,6 +5,8 @@ const googleKey = defineString('API_GOOGLE_KEY')
 const comicvineKey = defineString('API_COMICVINE_KEY')
 const giantbombKey = defineString('API_GIANTBOMB_KEY')
 const tmdbKey = defineString('API_TMDB_KEY')
+const discogsKey = defineString('API_DISCOGS_KEY')
+const discogsSecret = defineString('API_DISCOGS_SECRET')
 
 const gameFields = [
   'guid',
@@ -67,6 +69,10 @@ const apiFetch = async (request) => {
 
     case 'music':
       base = 'https://api.discogs.com/releases/' + request.data.id
+      params = {
+        key: discogsKey.value(),
+        secret: discogsSecret.value(),
+      }
       break
 
     case 'tv':
